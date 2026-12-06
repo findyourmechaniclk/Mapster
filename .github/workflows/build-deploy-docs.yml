@@ -49,6 +49,14 @@ jobs:
       # - name: Run tests on .NET 9.0
       #   run: dotnet test --verbosity normal ./src/Mapster.sln
 
+      - name: Cache NuGet packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: ${{ runner.os }}-nuget-${{ hashFiles('.github/workflows/build-deploy-docs.yml') }}
+          restore-keys: |
+            ${{ runner.os }}-nuget-
+
       - name: Install DocFX as .NET tool
         run: |
           dotnet tool update -g docfx
